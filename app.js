@@ -1,5 +1,5 @@
 'use strict';
-/* Agenda de fuentes – Nueva Presencia. Los datos viven en la hoja de Google; aquí solo se muestran. */
+/* Agenda – Nueva Presencia. Los datos viven en la hoja de Google; aquí solo se muestran. */
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
