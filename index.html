@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Agenda de fuentes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Nueva Presencia" width="770" height="250">
+  <nav aria-label="Secciones"><a href="#lista" id="nCo">Contactos</a><a href="#agenda" id="nAg">Entrevistas</a></nav>
+  <button class="pri" id="nuevo" ><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span id="nuevoT">Nuevo contacto</span></button>
+  <span id="quien"></span>
+  <button id="salir">Salir</button>
+</header>
+<main id="mCo">
+  <section class="lado" aria-label="Contactos">
+    <div class="filtros">
+      <input id="q" type="search" placeholder="Buscar nombre, cargo, institución…" aria-label="Buscar">
+      <div><select id="ftema" aria-label="Tema"></select><select id="festado" aria-label="Estado"></select></div>
+      <p id="cuenta"></p>
+    </div>
+    <ul id="lista" class="lista"></ul>
+  </section>
+  <section id="ficha" class="ficha" aria-label="Ficha del contacto"></section>
+</main>
+<main id="mAg" hidden>
+  <section class="lado una" aria-label="Emisiones">
+    <ul class="lista" id="lEm"></ul>
+  </section>
+  <section class="ficha" id="fEm" aria-label="Agenda de la emisión"></section>
+</main>
+
+<dialog id="dEm"><form id="formEm" novalidate>
+  <h2 id="emTit">Nueva emisión</h2>
+  <div class="campos tres">
+    <label class="ancho">Programa<select id="emProg"></select></label>
+    <label class="ancho" data-np>Nombre del programa<input id="pNom" autocomplete="off"></label>
+    <label data-np>Tipo<select id="pTipo"><option>Radio</option><option>Podcast online</option><option>Video en vivo</option></select></label>
+    <label data-np>Conduce<input id="pCon" autocomplete="off"></label>
+    <label data-np>Dónde se transmite<input id="pDon" autocomplete="off" placeholder="Facebook Live"></label>
+    <label>Fecha<input id="emFecha" type="date"></label>
+    <label>Empieza<input id="emIni" type="time"></label>
+    <label>Termina<input id="emFin" type="time"></label>
+    <label class="ancho">Estas horas son de<select id="emZona"><option value="BO">Bolivia</option><option value="MX">México</option></select></label>
+    <p class="ancho eq" id="emEq"></p>
+    <p class="ancho alerta" id="emErr" role="alert" hidden></p>
+  </div>
+  <div class="fin"><button type="button" data-cerrar>Cancelar</button><button class="pri" id="emGuarda">Guardar emisión</button></div>
+</form></dialog>
+
+<dialog id="dEnt"><form id="formEnt" novalidate>
+  <h2 id="enTit">Agregar entrevista</h2>
+  <div class="campos tres">
+    <label class="ancho" id="enEmL">Emisión<select id="enEm"></select></label>
+    <label class="ancho">Tema de la entrevista<input id="enTema" autocomplete="off"></label>
+    <fieldset class="ancho"><legend>Invitados (elige uno o varios)</legend><input id="enQ" type="search" placeholder="Buscar en tus contactos" aria-label="Buscar invitado"><div class="busca" id="enInv"></div></fieldset>
+    <label><span id="enHoraT">Empieza</span><input id="enHora" type="time"></label>
+    <label>Duración<select id="enDur"></select></label>
+    <label>Estado<select id="enEst"><option>Invitado</option><option>Confirmado</option></select></label>
+    <p class="ancho eq" id="enEq"></p>
+    <div class="ancho alerta" id="enErr" role="alert" hidden></div>
+  </div>
+  <div class="fin"><button type="button" data-cerrar>Cancelar</button><button type="button" id="enCorre" hidden>Correr las siguientes y guardar</button><button class="pri" id="enGuarda">Guardar entrevista</button></div>
+</form></dialog>
+
+<dialog id="dArte"><form method="dialog">
+  <h2>Arte para redes</h2>
+  <div class="arte">
+    <div class="lienzo"><canvas id="cv" role="img" aria-label="Vista previa del arte"></canvas><div class="bot" id="arPag"></div></div>
+    <div class="ops">
+      <label>Qué anunciar<select id="arQue"></select></label>
+      <div><b style="font-weight:500;font-size:15px">Plantilla</b><div class="plan" id="arPlan"></div></div>
+      <label>Formato<select id="arFor"><option value="1350">Publicación vertical (4:5)</option><option value="1080">Cuadrado (1:1)</option><option value="1920">Historia o estado (9:16)</option></select></label>
+      <label>Hora en el arte<select id="arHora"><option value="2">Bolivia y México</option><option value="BO">Solo Bolivia</option><option value="MX">Solo México</option></select></label>
+      <label>Llamado<input id="arLlama" autocomplete="off" maxlength="60"></label>
+      <p class="ayuda" id="arNota"></p>
+    </div>
+  </div>
+  <div class="fin"><button type="button" data-cerrar>Cerrar</button><button type="button" class="pri" id="arBaja">Descargar imagen</button></div>
+</form></dialog>
+
+
+<dialog id="dForm"><form id="form" novalidate>
+  <h2 id="fTit">Nuevo contacto</h2>
+  <div class="campos">
+    <div class="subir ancho"><div class="foto" id="fFoto"></div><div>
+      <label class="bt" for="fArch">Elegir foto</label><input id="fArch" type="file" accept="image/*" hidden>
+      <button type="button" id="fQuitar">Quitar</button>
+      <p class="ayuda">Se guarda la original para descargarla después.</p></div></div>
+    <label class="ancho">Nombre completo<input id="nombre" autocomplete="off" required></label>
+    <label>Cargo<input id="cargo" autocomplete="off"></label>
+    <label>Institución<input id="inst" autocomplete="off"></label>
+    <label>Celular (WhatsApp)<input id="cel" inputmode="tel" autocomplete="off" placeholder="8 dígitos, o con + si es de otro país"></label>
+    <label>Correo<input id="correo" type="email" autocomplete="off"></label>
+    <p id="dup" class="ancho alerta" role="status" hidden></p>
+    <label>Ciudad<input id="ciudad" autocomplete="off"></label>
+    <label>Mejor horario para llamar<input id="hora" autocomplete="off"></label>
+    <fieldset class="ancho"><legend>Temas</legend><div class="chk" id="fTemas"></div></fieldset>
+    <label>Estado<select id="estado"></select></label>
+    <label>Cómo citarla<select id="citar"><option value="">Con nombre y cargo</option><option value="1">Sin nombre (fuente reservada)</option></select></label>
+    <label>Crédito de la foto<input id="credito" autocomplete="off" placeholder="Quién la tomó"></label>
+    <label>¿Se puede publicar la foto?<select id="uso"><option>Falta confirmar</option><option>Sí</option><option>Solo uso interno</option></select></label>
+    <label class="ancho">Notas internas<textarea id="notas"></textarea></label>
+    <p class="ancho alerta" id="fErr" role="alert" hidden></p>
+  </div>
+  <div class="fin"><button type="button" data-cerrar>Cancelar</button><button class="pri" id="fGuarda">Guardar contacto</button></div>
+</form></dialog>
+
+<dialog id="dWa"><form method="dialog">
+  <h2>Mensaje de WhatsApp</h2>
+  <div class="campos"><label class="ancho"><span id="waPara"></span><textarea id="waTxt" rows="9"></textarea></label><p class="ayuda ancho" id="waNota"></p></div>
+  <div class="fin"><button type="button" data-cerrar>Cancelar</button><a class="bt wa" id="waIr" target="_blank" rel="noopener">Abrir WhatsApp</a></div>
+</form></dialog>
+
+<dialog id="dBorrar"><form method="dialog">
+  <h2>¿Eliminar este contacto?</h2>
+  <div class="campos"><p class="ancho" id="bTxt" style="margin:0"></p></div>
+  <div class="fin"><button type="button" data-cerrar>Cancelar</button><button type="button" class="pri" id="bSi">Eliminar</button></div>
+</form></dialog>
+
+<div id="entrada"><div><img src="logo.png" alt="Nueva Presencia"><h2>Agenda de fuentes</h2><p id="entMsg" role="status">Cargando…</p><div id="gboton"></div></div></div>
+<div id="red" role="status" hidden>Sin conexión. Reintentando…</div>
+<div id="aviso" role="status" hidden></div>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
